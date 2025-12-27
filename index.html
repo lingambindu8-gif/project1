@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        * {
+         margin:0;
+         padding:0;
+         box-sizing: border-box;
+         font-family: 'poppins',sans-serif;
+        }
+        body{
+           background: #081b29;
+           color: #ededed;
+        }
+        .header{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            padding: 20px 10%;
+            background: transparent;
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        .logo{
+            font-size: 25px;
+            color: #ededed;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .navbar a{
+            font-size: 18px;
+            color: #ededed;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 35px;
+            transition: .3s;
+        }
+        .navbar a:hover {
+            color: #00abf0;
+        }
+        .home{
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+        .home-content{
+           max-width: 600px;
+        }
+        .home-content h1{
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .home-content h3{
+            margin: 10px 0 5px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #00abf0;
+        }
+        .home-content p{
+            font-size: 16px;
+            margin: 20px 0 40px;
+            line-height: 1.5;
+        }
+        .home-content .btn-box{
+            display: flex;
+            justify-content: space-between;
+            width: 340px;
+            height: 40px;
+        }
+        .btn-box a{
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 150px;
+            height: 100%;
+            background: #00abf0;
+            border: 2px solid #00abf0;
+            box-shadow: 0 0 25px #00abf0;
+            border-radius: 8px;
+            font-size: 19px;
+            color: #081b29;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+        .btn-box a:nth-child(2){
+            background: transparent;
+            color: #00abf0;
+        }
+        
+        .home-sci {
+        position:absolute;
+        bottom: 150px;
+        width: 170px;
+        display: flex;
+        justify-content: space-between;
+       } 
+
+       .home-sci a {
+        justify-content: center;
+        align-items: center;
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: 2px solid #00abf0;
+        border-radius: 50%;
+        font-size: 20px;
+        color: #00abf0;
+        text-decoration: none;
+       }
+
+       .home img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        border: 3px solid #00abf0;
+        box-shadow: 0 0 25px #00abf0;
+        margin-left: 190px;
+        }
+        .home img:hover{
+            transform: scale(1.07);
+            box-shadow: 0 0 25px #00abf0;
+            border-radius: 25px 50%;
+        }
+        .portfolio{
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .portfolio img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        border: 3px solid #00abf0;
+        box-shadow: 0 0 25px #00abf0;
+        justify-content: center;
+        align-items: center;
+        margin-left: 40px;
+        }
+        .pt{
+           max-width: 900px;
+           margin-top: 70px;
+           margin-bottom: 60px;
+        }
+        .pt h1{
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-left: 200px;
+        }
+        .pm{
+            flex-direction: column;
+        }
+        .pt h3{
+            margin: 10px 0 5px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #00abf0;
+            margin-left: 200px;
+        }
+        .pt p{
+            font-size: 16pxpx;
+            margin: 10px 0 40px;
+            margin-left: 200px;
+            line-height: 1.5;
+        }
+        .sk{
+           flex-direction: row;
+           justify-items: center;
+           display: inline-block;
+           margin-left: 40%;
+           margin-top: -20px;
+        }
+        .sk h5{
+            flex-direction: row;
+            background: transparent;
+            padding: 10px 40px;
+            color: #00abf0;
+            border-radius: 5px;
+            margin: 8px;
+            border:3px solid #00abf0;
+            box-shadow: 0px 0 15px  #00abf0;
+            font-size: 15px;
+        }
+        .services{
+            height: 100vh;
+            display: flex;
+            font-weight: 600;
+            padding-left: 50px;
+            margin-top: 70px;
+            justify-content: center;
+            align-items: center;
+        }
+        .py{
+             border:3px solid #00abf0;
+             height: 400px;
+             width: 600px;
+             margin-right: 50px;
+             justify-items: center;
+             padding-top: 80px;
+             border-radius: 40% 30px ;
+        }
+        .py:hover{
+            box-shadow:0 0 25px #00abf0;
+            transform: scale(1.05);
+        }
+        .py p{
+            font-weight: 200;
+            padding: 50px; 
+            line-height: 1.3; 
+        }
+        .py h2{
+            color: #00abf0;
+        }
+        .projects{
+            height: 100vh;
+            display: flex;
+            font-weight: 600;
+            padding-left: 60px 8%;
+            margin-top: 70px; 
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+    .project-box {
+        border:3px solid #04b2f7;
+        padding: 30px;
+        border-radius: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 25px #04b2f7;
+    }
+    .project-box:hover{
+        transform: scale(1.05);
+    }
+    .projects h2{
+        margin-bottom: 30px;
+        color: #00abf0;
+        font-size: 70px;
+        text-shadow:0 0 25px #04b2f7;
+    }
+    .project-box p{
+        font-weight: 200;
+        line-height: 1.3;
+        padding-top: 10px;
+    } 
+    .project-box h3{
+        color: #04b2f7;
+    }
+     .contact{
+            height: 100vh;
+            font-size: 25px;
+            margin-left: 250px;   
+        }
+    .css{
+        display: flex;  
+        padding-top: 4%;
+        margin-left: 250px;
+        padding-right: 20px;
+    }
+    .css img{
+        height: 100px;
+        width: 100px;
+        margin-right: 30px;
+        border-radius: 50px;
+        border:3px dotted aqua;
+        box-shadow:0 0 25px aqua;
+    }
+    .css img:hover{
+        transform: scale(1.05);
+    }
+    .ct{
+        padding-top: 9%;
+        justify-items: center;
+        align-items: center;
+        line-height: 1.9;
+        color: aqua;
+        margin-left: -250px;
+    }
+   
+    </style>
+</head>
+<body>
+    <header class="header">
+            <a href="" class="logo">Lingam Bindu</a>
+            <nav class="navbar">
+                <a href="#home">About</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+    </header>
+    <section class="home" id="home">
+          <div class="home-content">
+              <h1>Hi, I'm Lingam Bindu</h1>
+              <h3>Python devoloper</h3>
+              <p>I am a beginner web developer passionate about building clean and user-friendly websites I’m a passionate developer who loves creating modern websites, smooth UI designs,
+            and visually attractive digital experiences. I enjoy working with video editing, animations, and creative web layouts.<p>
+              <div class="btn-box">
+                  <a href="">Hire Me</a>
+                  <a href="">Let's Talk</a>
+              </div>
+          </div>
+        <div class="home-sci">
+             <a href=""><i class='bx bxl-facebook-circle'></i></a>
+             <a href=""><i class='bx bxl-twitter'></i></a>
+             <a href="https://www.linkedin.com/in/bindu33/"><i class='bx bxl-linkedin-square' ></i></a>
+        </div>
+        <img src="https://th.bing.com/th/id/OIP.xg1qq1CZsMQAREev6Tl5PQHaEK?w=255&h=150&c=6&o=7&dpr=1.3&pid=1.7&rm=3">
+    </section>
+    <section class="portfolio" id="portfolio">
+      <img src="https://th.bing.com/th/id/OIP.xg1qq1CZsMQAREev6Tl5PQHaEK?w=255&h=150&c=6&o=7&dpr=1.3&pid=1.7&rm=3">
+       <div class="pm">
+        <div class="pt">
+         <h1>🔥 Lingam Bindu</h1>
+         <h3><i>Python devoloper</i></h3>
+         <p>I am a beginner web developer passionate about building clean and user-friendly websites
+                I’m a passionate developer who loves creating modern websites, smooth UI designs,
+            and visually attractive digital experiences. I enjoy working with video editing,
+            animations, and creative web layouts.Motivated and detail-oriented Python Developer 
+            with a strong foundation in Python programming, 
+            object-oriented concepts, data structures, and database management.
+            Skilled in building clean, efficient, and scalable code with hands-on experience in developing projects 
+        using Python, Flask/Django basics, APIs, and automation scripts.<p> 
+        </div>
+        <div class="sk">
+            <h2>Skills</h2>
+            <h5>Python</h5>
+            <h5>HTML/HTML5</h5>
+            <h5>CSS/CSS3</h5>
+            <h5>JavaScript</h5>
+        </div>
+     </div>
+    </section>
+    <section class="services" id="services">
+      <div class="py">
+        <h2>💻 Python developer</h2>
+        <p>Motivated and detail-oriented Python Developer with a strong foundation in Python programming, 
+        object-oriented concepts, data structures, and database management. 
+        Skilled in building clean, efficient, and scalable code with hands-on experience in developing projects 
+        using Python, Flask/Django basics, APIs, and automation scripts.</p>
+      </div>
+      <div class="py">
+        <h2>🖌️ UI\UX Designer</h2>
+        <p>Creative and detail-oriented UI/UX Designer with a strong foundation in user-centered design, 
+            wireframing, prototyping, and visual design principles. Skilled in tools like Figma, Adobe XD, 
+            and Canva, with hands-on experience designing intuitive interfaces, building responsive layouts, 
+            and improving user flows. Passionate about solving real user problems through research, usability testing, 
+            and clean visual aesthetics.</p>
+      </div>
+      <div class="py">
+        <h2>💻 Frontend Developer</h2>
+        <p>Enthusiastic and detail-driven Frontend Developer with a strong foundation in HTML, CSS, 
+            JavaScript, and responsive web design. Skilled in creating clean, user-friendly interfaces 
+            and developing mobile-optimized layouts. Familiar with modern frontend practices, including 
+            Flexbox, Grid, and basic frameworks like React.</p>
+      </div>
+    </section>
+    <section class="projects" id="projects">
+      <h2>Projects</h2>
+    <div class="project-box">
+        <h3>📲 USING ARTIFICIAL NEURAL NETWORK TO IDENTIFY THE FAKE PROFILES.</h3>
+        <p>In this project we use ANN algorithm, ANN is used for detecting the fake profiles.<br>
+           We use several techniques and approaches can be utilized to effectively detect fraudulent accounts.<br>
+           Some techniques are Feature Extraction, Data Processing, Training the ANN.<br>
+           Social media platforms face a major issue with fake or fraudulent profiles created for spam, 
+           scams, phishing, misinformation, or identity theft.<br>
+           This project aims to automate the detection of fake profiles using an Artificial Neural Network (ANN) model.<br>
+           The system analyzes multiple features of user profiles and classifies them as Genuine or Fake.<br>
+        </p>
+    </div>
+
+    <div class="project-box">
+        <h3>🚎 Energy Economy Prediction For Electricity Busus Using ML</h3>
+        <p>Developed a machine learning model to predict energy consumption of electric city buses based    
+           on route, speed, load, and weather data. <br> Achieved high accuracy using regression techniques, aiding in 
+           smart transport energy optimization.
+        Electric buses are becoming a major solution <br>for sustainable public transport.<br>
+        However, predicting their energy consumption is challenging because it depends on many factors.<br>
+       Route distance
+       Traffic conditions
+       Speed variations
+       Passenger load
+       Weather<br>
+       Driving patterns
+       This project builds a Machine Learning model to accurately predict the energy economy (kWh/km) <br>
+       of electric buses using historical and environmental data.</p>
+    </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="ct">
+        <h2><i class='bx bxs-right-down-arrow-circle' ></i>Contact Me</h2>
+        <p><i class='bx bx-envelope' ></i>  Email: hanuman3@gmail.com</p>
+        <p><i class='bx bxl-whatsapp'></i>  Phone: 9876543210</p>
+        <p><i class='bx bxl-linkedin-square'></i> Linkedin</p>
+        <p><i class='bx bxl-linkedin-square'></i> Noukari</p>
+      </div>
+       <div class="css">
+        <img src="https://www.bing.com/th/id/OIP.kK6IKSaln__Uqa0jR9orUwHaFQ?w=230&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2">
+        <img src="https://www.bing.com/th/id/OIP.ozDiSGJlUqI6815cRlJiNAHaHa?w=205&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2">
+        <img src="https://www.bing.com/th/id/OIP.Yl6ttineXLq4q6N_xJ9BagHaHa?w=195&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2">
+        <img src="https://www.bing.com/th/id/OIP.81c-BuAOBP08RzBWnniDpgHaIo?w=174&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2">
+      </div>
+</section>
+</body>
+</html>
